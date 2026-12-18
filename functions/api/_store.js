@@ -19,6 +19,7 @@ const SEED_DOCTORS = [
   { id: "doc-4", name: "Dr. Tom Okafor", specialty: "Neck & Shoulder", bio: "Desk-worker neck pain and frozen shoulder.", workingDays: [0, 2, 4, 6], start: "14:00", end: "20:00" },
   { id: "doc-5", name: "Dr. Sara Lindqvist", specialty: "Women's Health Physio", bio: "Pre- and post-natal care and pelvic floor.", workingDays: [0, 1, 3, 6], start: "10:00", end: "15:00" },
   { id: "doc-6", name: "Dr. Karim Nasser", specialty: "Neuro Rehab", bio: "Balance, gait and stroke recovery.", workingDays: [1, 2, 3, 4, 6], start: "11:00", end: "19:00" },
+  { id: "doc-7", name: "Dr. Gebril", specialty: "Sports Injury", bio: "Trial doctor profile for testing the demo.", workingDays: [0, 1, 2, 3, 4, 6], start: "10:00", end: "20:00" },
 ];
 
 function isoDate(d) {
@@ -47,8 +48,9 @@ function buildSeed() {
     { id: "IMC-1003", doctorId: "doc-3", date: nextWorkingDate(byId["doc-3"], 2), time: "11:00", patientName: "Sam Placeholder", phone: "+20 100 000 0003", notes: "6 weeks after ACL repair", createdAt: now },
     { id: "IMC-1004", doctorId: "doc-1", date: nextWorkingDate(byId["doc-1"], 1), time: "14:00", patientName: "Riley Test", phone: "+20 100 000 0004", notes: "", createdAt: now },
     { id: "IMC-1005", doctorId: "doc-4", date: nextWorkingDate(byId["doc-4"], 3), time: "17:30", patientName: "Casey Example", phone: "+20 100 000 0005", notes: "Stiff neck, desk job", createdAt: now },
+    { id: "IMC-1006", doctorId: "doc-7", date: nextWorkingDate(byId["doc-7"], 1), time: "12:00", patientName: "Gebril Test Patient", phone: "+20 100 000 0006", notes: "Trial booking with Dr. Gebril", createdAt: now },
   ];
-  return { doctors, bookings, nextBookingNum: 1006, nextDoctorNum: 7 };
+  return { doctors, bookings, nextBookingNum: 1007, nextDoctorNum: 8 };
 }
 
 // ---- state ---------------------------------------------------------------
