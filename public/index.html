@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Move Clinics — Book a Physiotherapy Appointment</title>
+<meta name="description" content="Book a physiotherapy appointment at I Move Clinics.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M9 22c3-8 5-12 7-12s4 4 7 12' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='8' r='2.5' fill='white'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --teal-900: #134e4a; --teal-700: #0f766e; --teal-600: #0d9488; --teal-500: #14b8a6;
+    --teal-100: #ccfbf1; --teal-50: #f0fdfa;
+    --blue-600: #2563eb; --blue-50: #eff6ff;
+    --ink: #0f172a; --ink-2: #334155; --muted: #64748b; --line: #e2e8f0;
+    --bg: #f4f9fa; --card: #ffffff;
+    --red-600: #dc2626; --red-50: #fef2f2; --amber-50: #fffbeb; --amber-700: #b45309;
+    --radius: 14px; --shadow: 0 1px 2px rgba(15,23,42,.05), 0 4px 16px rgba(15,23,42,.06);
+    --ease: cubic-bezier(.2,.7,.2,1);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink); background: var(--bg); line-height: 1.5; -webkit-font-smoothing: antialiased;
+  }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  svg { flex-shrink: 0; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Header */
+  header.top { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+  header.top .wrap { display: flex; align-items: center; gap: 14px; height: 64px; }
+  .brand, .btn { white-space: nowrap; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--teal-900); text-decoration: none; }
+  .brand-mark { width: 34px; height: 34px; border-radius: 9px; background: var(--teal-700); display: grid; place-items: center; }
+  .badge-demo { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--amber-700);
+    background: var(--amber-50); border: 1px solid #fde68a; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+  .badge-demo .dot { width: 6px; height: 6px; border-radius: 50%; background: #f59e0b; }
+  .spacer { flex: 1; }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid transparent; border-radius: 10px;
+    padding: 9px 16px; font-weight: 600; font-size: 14px; cursor: pointer; transition: background .18s var(--ease), border-color .18s, transform .12s, box-shadow .18s; text-decoration: none; }
+  .btn:active { transform: translateY(1px); }
+  .btn:focus-visible, .slot:focus-visible, .doc-card:focus-visible, .day:focus-visible { outline: 3px solid rgba(20,184,166,.45); outline-offset: 2px; }
+  .btn-primary { background: var(--teal-700); color: #fff; }
+  .btn-primary:hover { background: var(--teal-900); }
+  .btn-primary:disabled { background: #94a3b8; cursor: not-allowed; }
+  .btn-ghost { background: transparent; border-color: var(--line); color: var(--ink-2); }
+  .btn-ghost:hover { background: #f8fafc; border-color: #cbd5e1; }
+  .btn-danger { background: var(--red-50); color: var(--red-600); border-color: #fecaca; }
+  .btn-danger:hover { background: #fee2e2; }
+  .btn-sm { padding: 6px 11px; font-size: 13px; border-radius: 8px; }
+  .icon-btn { width: 34px; height: 34px; padding: 0; border-radius: 8px; }
+
+  /* Banner */
+  .banner { display: none; align-items: flex-start; gap: 10px; margin: 16px auto 0; padding: 12px 14px; border-radius: 12px;
+    background: var(--blue-50); border: 1px solid #bfdbfe; color: #1e3a8a; font-size: 14px; }
+  .banner.show { display: flex; animation: fadeUp .3s var(--ease); }
+  .banner.warn { background: var(--amber-50); border-color: #fde68a; color: #78350f; }
+  .banner .x { margin-left: auto; background: none; border: 0; cursor: pointer; color: inherit; opacity: .7; padding: 0 4px; }
+
+  /* Hero */
+  .hero { padding: 36px 0 8px; }
+  .hero h1 { margin: 0 0 6px; font-size: clamp(26px, 4vw, 36px); letter-spacing: -.02em; color: var(--teal-900); }
+  .hero p { margin: 0; color: var(--muted); max-width: 620px; }
+
+  /* Layout */
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; padding: 24px 0 60px; align-items: start; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; }
+  .panel + .panel { margin-top: 20px; }
+  .step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .step-num { width: 26px; height: 26px; border-radius: 50%; background: var(--teal-100); color: var(--teal-700); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  .step-head h2 { font-size: 17px; margin: 0; }
+  .step-head .hint { margin-left: auto; color: var(--muted); font-size: 13px; }
+  .panel.locked { opacity: .55; pointer-events: none; filter: grayscale(.3); transition: opacity .25s; }
+
+  /* Doctor cards */
+  .doc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+  .doc-card { text-align: left; background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 14px; cursor: pointer;
+    transition: border-color .18s, box-shadow .18s, transform .18s var(--ease); display: flex; gap: 12px; align-items: flex-start; }
+  .doc-card:hover { border-color: var(--teal-500); transform: translateY(-2px); box-shadow: var(--shadow); }
+  .doc-card[aria-pressed="true"] { border-color: var(--teal-700); background: var(--teal-50); box-shadow: 0 0 0 3px rgba(20,184,166,.15); }
+  .avatar { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 15px; color: var(--teal-900); background: var(--teal-100); flex-shrink: 0; }
+  .doc-name { font-weight: 650; font-size: 15px; }
+  .spec { display: inline-block; font-size: 12px; font-weight: 600; color: var(--blue-600); background: var(--blue-50); padding: 1px 8px; border-radius: 999px; margin: 3px 0 6px; }
+  .doc-meta { font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 5px; }
+  .doc-bio { font-size: 12.5px; color: var(--ink-2); margin: 4px 0 6px; }
+
+  /* Days */
+  .days { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; scroll-snap-type: x mandatory; }
+  .day { scroll-snap-align: start; flex: 0 0 66px; border: 1.5px solid var(--line); background: var(--card); border-radius: 12px; padding: 8px 4px; cursor: pointer; text-align: center; transition: all .18s var(--ease); }
+  .day:hover:not(:disabled) { border-color: var(--teal-500); }
+  .day .dow { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .day .dnum { font-size: 20px; font-weight: 700; line-height: 1.2; }
+  .day .mon { font-size: 11px; color: var(--muted); }
+  .day[aria-pressed="true"] { background: var(--teal-700); border-color: var(--teal-700); color: #fff; }
+  .day[aria-pressed="true"] .dow, .day[aria-pressed="true"] .mon { color: var(--teal-100); }
+  .day:disabled { opacity: .4; cursor: not-allowed; background: #f8fafc; }
+  .date-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+  .date-row input { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; background: #fff; }
+
+  /* Slots */
+  .slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+  .slot { border: 1.5px solid var(--line); background: var(--card); border-radius: 10px; padding: 9px 4px; cursor: pointer; font-weight: 600; font-size: 14px;
+    transition: all .16s var(--ease); display: flex; flex-direction: column; align-items: center; line-height: 1.2; }
+  .slot:hover:not(:disabled) { border-color: var(--teal-500); background: var(--teal-50); }
+  .slot[aria-pressed="true"] { background: var(--teal-700); color: #fff; border-color: var(--teal-700); }
+  .slot:disabled { cursor: not-allowed; color: #94a3b8; background: #f8fafc; }
+  .slot .tag { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; margin-top: 2px; }
+  .slot.booked { background: repeating-linear-gradient(135deg, #f8fafc, #f8fafc 6px, #f1f5f9 6px, #f1f5f9 12px); text-decoration: line-through; }
+  .slot.booked .tag { text-decoration: none; color: var(--red-600); }
+  .legend { display: flex; gap: 16px; font-size: 12.5px; color: var(--muted); margin-top: 12px; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; border: 1.5px solid var(--line); }
+  .empty { text-align: center; color: var(--muted); padding: 22px 10px; font-size: 14px; }
+  .empty svg { display: block; margin: 0 auto 8px; color: #cbd5e1; }
+
+  /* Forms */
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field.full { grid-column: 1 / -1; }
+  .field label { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .field label .opt { font-weight: 400; color: var(--muted); }
+  .input { border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; background: #fff; transition: border-color .15s, box-shadow .15s; width: 100%; }
+  .input:focus { outline: none; border-color: var(--teal-500); box-shadow: 0 0 0 3px rgba(20,184,166,.15); }
+  .input[aria-invalid="true"] { border-color: var(--red-600); }
+  textarea.input { resize: vertical; min-height: 72px; }
+  .err { color: var(--red-600); font-size: 12.5px; min-height: 0; }
+  .form-actions { display: flex; align-items: center; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
+  .fine { font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+
+  /* Summary */
+  .summary { position: sticky; top: 84px; }
+  .summary h3 { margin: 0 0 14px; font-size: 15px; }
+  .sum-row { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; }
+  .sum-row:first-of-type { border-top: 0; }
+  .sum-row .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+  .sum-row .v { font-weight: 600; }
+  .sum-row .v.unset { color: #94a3b8; font-weight: 500; }
+  .sum-icon { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; background: var(--teal-50); color: var(--teal-700); }
+  .info-list { margin: 16px 0 0; padding: 14px 0 0; border-top: 1px dashed var(--line); list-style: none; font-size: 13px; color: var(--ink-2); display: grid; gap: 8px; }
+  .info-list li { display: flex; gap: 8px; align-items: flex-start; }
+  .info-list svg { color: var(--teal-600); margin-top: 2px; }
+
+  /* Modal */
+  .modal-back { position: fixed; inset: 0; background: rgba(15,23,42,.45); backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
+  .modal-back.show { display: flex; animation: fade .2s ease; }
+  .modal { background: #fff; border-radius: 18px; width: 100%; max-width: 440px; padding: 26px; box-shadow: 0 20px 60px rgba(15,23,42,.25); animation: pop .28s var(--ease); max-height: calc(100vh - 40px); overflow-y: auto; }
+  .modal.wide { max-width: 560px; }
+  .modal h3 { margin: 0 0 6px; font-size: 20px; }
+  .modal p.sub { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+  .check-circle { width: 60px; height: 60px; border-radius: 50%; background: var(--teal-100); color: var(--teal-700); display: grid; place-items: center; margin: 0 auto 14px; }
+  .check-circle path { stroke-dasharray: 30; stroke-dashoffset: 30; animation: draw .5s .15s var(--ease) forwards; }
+  .confirm-box { background: var(--teal-50); border: 1px solid var(--teal-100); border-radius: 12px; padding: 4px 16px; margin: 16px 0 20px; }
+  .confirm-box .row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--teal-100); font-size: 14px; }
+  .confirm-box .row:first-child { border-top: 0; }
+  .confirm-box .row span:first-child { color: var(--muted); }
+  .confirm-box .row span:last-child { font-weight: 600; text-align: right; }
+  .booking-id { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--teal-700); letter-spacing: .03em; }
+  .pin-input { text-align: center; font-size: 26px; letter-spacing: .5em; padding-left: calc(12px + .5em); font-family: ui-monospace, Menlo, Consolas, monospace; }
+
+  /* Admin */
+  .admin-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 32px 0 4px; }
+  .admin-head h1 { margin: 0; font-size: 26px; color: var(--teal-900); letter-spacing: -.01em; }
+  .tabs { display: inline-flex; background: #e9f1f3; border-radius: 10px; padding: 4px; gap: 4px; margin: 18px 0 16px; }
+  .tab { border: 0; background: transparent; padding: 7px 16px; border-radius: 7px; font-weight: 600; font-size: 14px; color: var(--ink-2); cursor: pointer; transition: background .15s; }
+  .tab[aria-selected="true"] { background: #fff; color: var(--teal-900); box-shadow: 0 1px 3px rgba(15,23,42,.1); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .stat { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .stat .n { font-size: 24px; font-weight: 700; color: var(--teal-900); }
+  .stat .l { font-size: 12.5px; color: var(--muted); }
+  .filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; margin-bottom: 14px; }
+  .filters .field { min-width: 170px; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; background: #fff; }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: #f8fafc; font-weight: 600; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  tbody tr { transition: background .15s; }
+  tbody tr:hover { background: #fafcfd; }
+  td .small { font-size: 12.5px; color: var(--muted); }
+  .chip-days { display: flex; gap: 3px; flex-wrap: wrap; }
+  .chip-days span { font-size: 11px; padding: 1px 6px; border-radius: 5px; background: #f1f5f9; color: #94a3b8; }
+  .chip-days span.on { background: var(--teal-100); color: var(--teal-900); font-weight: 600; }
+  .day-picks { display: flex; gap: 6px; flex-wrap: wrap; }
+  .day-picks label { cursor: pointer; }
+  .day-picks input { position: absolute; opacity: 0; pointer-events: none; }
+  .day-picks span { display: inline-block; padding: 6px 10px; border: 1.5px solid var(--line); border-radius: 8px; font-size: 13px; font-weight: 600; transition: all .15s; }
+  .day-picks input:checked + span { background: var(--teal-700); color: #fff; border-color: var(--teal-700); }
+  .day-picks input:focus-visible + span { outline: 3px solid rgba(20,184,166,.45); outline-offset: 1px; }
+
+  /* Toast */
+  .toast-host { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); display: grid; gap: 8px; z-index: 60; width: min(92vw, 420px); }
+  .toast { background: var(--ink); color: #fff; padding: 12px 16px; border-radius: 12px; font-size: 14px; box-shadow: 0 10px 30px rgba(15,23,42,.3); animation: fadeUp .25s var(--ease); display: flex; gap: 10px; align-items: center; }
+  .toast.err { background: #7f1d1d; }
+  .toast.ok { background: var(--teal-900); }
+
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; padding: 22px 0 30px; background: #fff; }
+  footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between; }
+
+  .view { animation: fade .25s ease; }
+  [hidden] { display: none !important; }
+  .skeleton { background: linear-gradient(90deg, #f1f5f9, #e2e8f0, #f1f5f9); background-size: 200% 100%; animation: shimmer 1.2s infinite; border-radius: 12px; height: 92px; }
+
+  @keyframes fade { from { opacity: 0 } to { opacity: 1 } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+  @keyframes pop { from { opacity: 0; transform: scale(.96) translateY(8px) } to { opacity: 1; transform: none } }
+  @keyframes draw { to { stroke-dashoffset: 0 } }
+  @keyframes shimmer { to { background-position: -200% 0 } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .check-circle path { stroke-dashoffset: 0; } }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    .summary { position: static; order: -1; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 14px; }
+    .panel { padding: 16px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .badge-demo .txt-long { display: none; }
+    .brand span.name { font-size: 16px; }
+    .step-head .hint { display: none; }
+    .slots { grid-template-columns: repeat(3, 1fr); }
+    th, td { padding: 9px 10px; }
+  }
+  @media (max-width: 400px) { #staffBtnText { display: none; } #staffBtn { padding: 8px 10px; } }
+</style>
+</head>
+<body>
+
+<!-- Inline SVG icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-unlock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-steth" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a5 5 0 0 0 10 0V3"/><path d="M11 14v2a5 5 0 0 0 10 0v-2"/><circle cx="21" cy="12" r="0.5"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" id="brandLink" aria-label="I Move Clinics home">
+      <span class="brand-mark">
+        <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 24c3.5-9 6-13.5 9-13.5S21.5 15 25 24" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="6.5" r="3" fill="#fff"/></svg>
+      </span>
+      <span class="name">I Move Clinics</span>
+    </a>
+    <span class="badge-demo" title="All doctors, patients and bookings are fictional placeholder data."><span class="dot"></span>Demo Mode<span class="txt-long">&nbsp;— Using placeholder data</span></span>
+    <span class="spacer"></span>
+    <button class="btn btn-ghost btn-sm" id="staffBtn" type="button">
+      <svg width="16" height="16"><use href="#i-lock"/></svg><span id="staffBtnText">Staff</span>
+    </button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="banner" id="banner" role="status">
+    <svg width="18" height="18" style="margin-top:1px"><use href="#i-info"/></svg>
+    <div id="bannerText"></div>
+    <button class="x" type="button" id="bannerClose" aria-label="Dismiss"><svg width="16" height="16"><use href="#i-x"/></svg></button>
+  </div>
+</div>
+
+<!-- ============ PATIENT VIEW ============ -->
+<main id="patientView" class="view">
+  <div class="wrap">
+    <section class="hero">
+      <h1>Book your physiotherapy session</h1>
+      <p>Choose a physiotherapist, pick a time that suits you, and you're done. Pay at the clinic — no online payment needed.</p>
+    </section>
+
+    <div class="layout">
+      <div>
+        <section class="panel" aria-labelledby="h-doc">
+          <div class="step-head"><span class="step-num">1</span><h2 id="h-doc">Choose your physiotherapist</h2></div>
+          <div class="doc-grid" id="docGrid">
+            <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+          </div>
+        </section>
+
+        <section class="panel locked" id="panelTime" aria-labelledby="h-time">
+          <div class="step-head"><span class="step-num">2</span><h2 id="h-time">Pick a date &amp; time</h2><span class="hint">30-minute sessions</span></div>
+          <div class="days" id="dayStrip" role="group" aria-label="Choose a date"></div>
+          <div class="date-row">
+            <label for="datePicker">Or pick another date:</label>
+            <input type="date" id="datePicker">
+          </div>
+          <div style="height:18px"></div>
+          <div class="slots" id="slotGrid" role="group" aria-label="Available times"></div>
+          <div class="legend">
+            <span><i></i>Available</span>
+            <span><i style="background:var(--teal-700);border-color:var(--teal-700)"></i>Selected</span>
+            <span><i style="background:#f1f5f9"></i>Booked / unavailable</span>
+          </div>
+        </section>
+
+        <section class="panel locked" id="panelForm" aria-labelledby="h-form">
+          <div class="step-head"><span class="step-num">3</span><h2 id="h-form">Your details</h2></div>
+          <form id="bookForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="fName">Full name</label>
+                <input class="input" id="fName" name="patientName" autocomplete="name" maxlength="80" required>
+                <div class="err" id="eName"></div>
+              </div>
+              <div class="field">
+                <label for="fPhone">Phone number</label>
+                <input class="input" id="fPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="+20 1xx xxx xxxx" required>
+                <div class="err" id="ePhone"></div>
+              </div>
+              <div class="field full">
+                <label for="fNotes">Notes <span class="opt">(optional)</span></label>
+                <textarea class="input" id="fNotes" name="notes" maxlength="500" placeholder="e.g. knee pain after running, referred by my GP"></textarea>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit" id="bookBtn" disabled>
+                <svg width="16" height="16"><use href="#i-check"/></svg>Confirm booking
+              </button>
+              <span class="fine"><svg width="14" height="14"><use href="#i-shield"/></svg>No payment now — pay at the clinic.</span>
+            </div>
+            <div class="err" id="eForm" style="margin-top:10px"></div>
+          </form>
+        </section>
+      </div>
+
+      <aside class="panel summary" aria-labelledby="h-sum">
+        <h3 id="h-sum">Your appointment</h3>
+        <div class="sum-row"><span class="sum-icon"><svg width="16" height="16"><use href="#i-user"/></svg></span><div><div class="k">Physiotherapist</div><div class="v unset" id="sDoc">Not selected</div></div></div>
+        <div class="sum-row"><span class="sum-icon"><svg width="16" height="16"><use href="#i-cal"/></svg></span><div><div class="k">Date</div><div class="v unset" id="sDate">Not selected</div></div></div>
+        <div class="sum-row"><span class="sum-icon"><svg width="16" height="16"><use href="#i-clock"/></svg></span><div><div class="k">Time</div><div class="v unset" id="sTime">Not selected</div></div></div>
+        <ul class="info-list">
+          <li><svg width="14" height="14"><use href="#i-clock"/></svg>Clinic hours 10:00 AM – 8:00 PM</li>
+          <li><svg width="14" height="14"><use href="#i-pin"/></svg>Please arrive 10 minutes early</li>
+          <li><svg width="14" height="14"><use href="#i-phone"/></svg>Need to cancel? Call the clinic front desk</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<!-- ============ ADMIN VIEW ============ -->
+<main id="adminView" class="view" hidden>
+  <div class="wrap">
+    <div class="admin-head">
+      <h1>Clinic staff panel</h1>
+      <span class="spacer"></span>
+      <button class="btn btn-ghost btn-sm" type="button" id="resetBtn"><svg width="15" height="15"><use href="#i-reset"/></svg>Reset Demo Data</button>
+      <button class="btn btn-ghost btn-sm" type="button" id="exitAdminBtn"><svg width="15" height="15"><use href="#i-back"/></svg>Back to booking</button>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-tab="bookings" type="button">Bookings</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="doctors" type="button">Doctors</button>
+    </div>
+
+    <section id="tabBookings">
+      <div class="stats" id="stats"></div>
+      <div class="filters">
+        <div class="field"><label for="filterDate">Date</label><input class="input" type="date" id="filterDate"></div>
+        <div class="field"><label for="filterDoc">Doctor</label><select class="input" id="filterDoc"><option value="">All doctors</option></select></div>
+        <button class="btn btn-ghost" type="button" id="todayFilter">Today</button>
+        <button class="btn btn-ghost" type="button" id="clearFilters">Clear filters</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Booking ID</th><th>Date &amp; time</th><th>Doctor</th><th>Patient</th><th>Notes</th><th></th></tr></thead>
+          <tbody id="bookingRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tabDoctors" hidden>
+      <div style="display:flex;justify-content:flex-end;margin-bottom:14px">
+        <button class="btn btn-primary" type="button" id="addDocBtn"><svg width="16" height="16"><use href="#i-plus"/></svg>Add doctor</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Doctor</th><th>Specialty</th><th>Hours</th><th>Days</th><th>Upcoming</th><th></th></tr></thead>
+          <tbody id="doctorRows"></tbody>
+        </table>
+      </div>
+    </section>
+    <div style="height:60px"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> I Move Clinics · Physiotherapy &amp; Rehabilitation</span>
+    <span>Demo build — all names and bookings are placeholders.</span>
+  </div>
+</footer>
+
+<!-- Confirmation modal -->
+<div class="modal-back" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="cTitle">
+  <div class="modal" style="text-align:center">
+    <div class="check-circle"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h3 id="cTitle">Appointment confirmed</h3>
+    <p class="sub" style="margin:0">We look forward to seeing you, <span id="cName"></span>.</p>
+    <div class="confirm-box" style="text-align:left">
+      <div class="row"><span>Booking ID</span><span class="booking-id" id="cId"></span></div>
+      <div class="row"><span>Doctor</span><span id="cDoc"></span></div>
+      <div class="row"><span>Date</span><span id="cDate"></span></div>
+      <div class="row"><span>Time</span><span id="cTime"></span></div>
+    </div>
+    <p class="fine" style="justify-content:center;margin:0 0 18px">Keep your Booking ID. Payment is taken at the clinic.</p>
+    <button class="btn btn-primary" type="button" id="cDone" style="width:100%">Done</button>
+  </div>
+</div>
+
+<!-- PIN modal -->
+<div class="modal-back" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pTitle">
+  <form class="modal" id="pinForm" style="max-width:360px;text-align:center">
+    <div class="check-circle" style="background:var(--blue-50);color:var(--blue-600)"><svg width="26" height="26"><use href="#i-lock"/></svg></div>
+    <h3 id="pTitle">Staff access</h3>
+    <p class="sub">Enter the staff PIN to open the admin panel.<br><span style="font-size:12.5px">Demo PIN: <b>1234</b></span></p>
+    <input class="input pin-input" id="pinInput" type="password" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="Staff PIN">
+    <div class="err" id="pinErr" style="margin:8px 0 0;min-height:18px"></div>
+    <div style="display:flex;gap:10px;margin-top:14px">
+      <button class="btn btn-ghost" type="button" data-close style="flex:1">Cancel</button>
+      <button class="btn btn-primary" type="submit" style="flex:1">Unlock</button>
+    </div>
+  </form>
+</div>
+
+<!-- Doctor editor modal -->
+<div class="modal-back" id="docModal" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <form class="modal wide" id="docForm" novalidate>
+    <h3 id="dTitle">Add doctor</h3>
+    <p class="sub">Shown to patients on the booking page.</p>
+    <div class="form-grid">
+      <div class="field"><label for="dName">Name</label><input class="input" id="dName" maxlength="80" required placeholder="Dr. First Last"></div>
+      <div class="field"><label for="dSpec">Specialty</label><input class="input" id="dSpec" maxlength="60" required list="specList" placeholder="e.g. Sports Injury"></div>
+      <datalist id="specList"><option>Sports Injury</option><option>Back &amp; Spine</option><option>Post-Surgery Rehab</option><option>Neck &amp; Shoulder</option><option>Neuro Rehab</option><option>Women's Health Physio</option><option>Pediatric Physio</option></datalist>
+      <div class="field full"><label for="dBio">Short bio <span class="opt">(optional)</span></label><input class="input" id="dBio" maxlength="200"></div>
+      <div class="field"><label for="dStart">Starts</label><select class="input" id="dStart"></select></div>
+      <div class="field"><label for="dEnd">Ends</label><select class="input" id="dEnd"></select></div>
+      <div class="field full"><label>Working days</label><div class="day-picks" id="dDays"></div></div>
+    </div>
+    <div class="err" id="dErr" style="margin-top:12px"></div>
+    <div style="display:flex;gap:10px;margin-top:18px;justify-content:flex-end">
+      <button class="btn btn-ghost" type="button" data-close>Cancel</button>
+      <button class="btn btn-primary" type="submit" id="dSave">Save doctor</button>
+    </div>
+  </form>
+</div>
+
+<!-- Generic confirm modal -->
+<div class="modal-back" id="askModal" role="dialog" aria-modal="true" aria-labelledby="aTitle">
+  <div class="modal" style="max-width:400px">
+    <h3 id="aTitle"></h3>
+    <p class="sub" id="aText"></p>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn btn-ghost" type="button" id="aNo">Keep</button>
+      <button class="btn btn-danger" type="button" id="aYes">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-host" id="toasts" aria-live="polite"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  // ---------------------------------------------------------------------------
+  // Constants & small helpers
+  // ---------------------------------------------------------------------------
+  const SLOT_MIN = 30, CLINIC_OPEN = "10:00", CLINIC_CLOSE = "20:00", DAYS_AHEAD = 21;
+  const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const $ = (s, el = document) => el.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const toMin = (t) => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+  const fromMin = (n) => `${String(Math.floor(n / 60)).padStart(2, "0")}:${String(n % 60).padStart(2, "0")}`;
+  const fmtTime = (t) => { let [h, m] = t.split(":").map(Number); const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return `${h}:${String(m).padStart(2, "0")} ${ap}`; };
+  const localISO = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const parseISO = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+  const fmtDate = (s, long) => { const d = parseISO(s); return long ? d.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" }) : `${DOW[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`; };
+  const todayISO = () => localISO(new Date());
+  const initials = (name) => name.replace(/^Dr\.?\s+/i, "").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
+  const AVATAR_TINTS = [["#ccfbf1","#134e4a"],["#dbeafe","#1e3a8a"],["#e0e7ff","#3730a3"],["#cffafe","#155e75"],["#dcfce7","#14532d"],["#f1f5f9","#334155"]];
+  const tint = (id) => AVATAR_TINTS[[...id].reduce((a, c) => a + c.charCodeAt(0), 0) % AVATAR_TINTS.length];
+
+  // ---------------------------------------------------------------------------
+  // Browser-only fallback store.
+  // Used when /api is unreachable (e.g. index.html opened directly, or hosted
+  // without Functions). Mirrors the server's seed data and rules, persisted in
+  // localStorage so the demo still works end-to-end.
+  // ---------------------------------------------------------------------------
+  const LocalStore = (() => {
+    const KEY = "imc-local-store-v1";
+    const SEED_DOCTORS = [
+      { id: "doc-1", name: "Dr. Lena Marsh", specialty: "Sports Injury", bio: "Return-to-play programs for runners and footballers.", workingDays: [0,1,2,3,4], start: "10:00", end: "16:00" },
+      { id: "doc-2", name: "Dr. Omar Haddad", specialty: "Back & Spine", bio: "Manual therapy for lower back pain and posture.", workingDays: [0,1,2,3,4], start: "12:00", end: "20:00" },
+      { id: "doc-3", name: "Dr. Priya Raman", specialty: "Post-Surgery Rehab", bio: "Knee, hip and shoulder rehab after surgery.", workingDays: [1,2,3,4,6], start: "10:00", end: "18:00" },
+      { id: "doc-4", name: "Dr. Tom Okafor", specialty: "Neck & Shoulder", bio: "Desk-worker neck pain and frozen shoulder.", workingDays: [0,2,4,6], start: "14:00", end: "20:00" },
+      { id: "doc-5", name: "Dr. Sara Lindqvist", specialty: "Women's Health Physio", bio: "Pre- and post-natal care and pelvic floor.", workingDays: [0,1,3,6], start: "10:00", end: "15:00" },
+      { id: "doc-6", name: "Dr. Karim Nasser", specialty: "Neuro Rehab", bio: "Balance, gait and stroke recovery.", workingDays: [1,2,3,4,6], start: "11:00", end: "19:00" },
+    ];
+    const nextWorking = (doc, offset) => { const d = new Date(); d.setDate(d.getDate() + offset); for (let i = 0; i < 14 && !doc.workingDays.includes(d.getDay()); i++) d.setDate(d.getDate() + 1); return localISO(d); };
+    function seed() {
+      const doctors = SEED_DOCTORS.map((d) => ({ ...d, workingDays: [...d.workingDays] }));
+      const by = Object.fromEntries(doctors.map((d) => [d.id, d]));
+      const now = new Date().toISOString();
+      return {
+        doctors, nextBookingNum: 1006, nextDoctorNum: 7,
+        bookings: [
+          { id: "IMC-1001", doctorId: "doc-1", date: nextWorking(by["doc-1"], 1), time: "10:30", patientName: "Alex Demo", phone: "+20 100 000 0001", notes: "Ankle sprain from football", createdAt: now },
+          { id: "IMC-1002", doctorId: "doc-2", date: nextWorking(by["doc-2"], 1), time: "13:00", patientName: "Jordan Sample", phone: "+20 100 000 0002", notes: "", createdAt: now },
+          { id: "IMC-1003", doctorId: "doc-3", date: nextWorking(by["doc-3"], 2), time: "11:00", patientName: "Sam Placeholder", phone: "+20 100 000 0003", notes: "6 weeks after ACL repair", createdAt: now },
+          { id: "IMC-1004", doctorId: "doc-1", date: nextWorking(by["doc-1"], 1), time: "14:00", patientName: "Riley Test", phone: "+20 100 000 0004", notes: "", createdAt: now },
+          { id: "IMC-1005", doctorId: "doc-4", date: nextWorking(by["doc-4"], 3), time: "17:30", patientName: "Casey Example", phone: "+20 100 000 0005", notes: "Stiff neck, desk job", createdAt: now },
+        ],
+      };
+    }
+    let s;
+    try { s = JSON.parse(localStorage.getItem(KEY)); } catch { s = null; }
+    if (!s || !Array.isArray(s.doctors)) s = seed();
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} };
+    const res = (status, data) => ({ status, data });
+    const bad = (msg, status = 400, code) => res(status, { error: msg, ...(code ? { code } : {}) });
+    const validDoc = (b) => {
+      if (!b.name || b.name.trim().length < 2) return "Doctor name is required.";
+      if (!b.specialty || !b.specialty.trim()) return "Specialty is required.";
+      if (!Array.isArray(b.workingDays) || !b.workingDays.length) return "Pick at least one working day.";
+      if (toMin(b.end) - toMin(b.start) < SLOT_MIN) return "End time must be at least 30 minutes after start time.";
+      return null;
+    };
+
+    function handle(method, path, query, body, admin) {
+      const m = path.match(/^\/api\/(doctors|bookings|reset)(?:\/([^/]+))?$/);
+      if (!m) return bad("Not found", 404);
+      const [, res_, id] = m;
+      const needAdmin = () => (admin ? null : bad("Admin PIN required or incorrect.", 401));
+      let deny;
+
+      if (res_ === "reset" && method === "POST") { if ((deny = needAdmin())) return deny; s = seed(); save(); return res(200, { ok: true }); }
+
+      if (res_ === "doctors" && !id) {
+        if (method === "GET") return res(200, { doctors: s.doctors });
+        if (method === "POST") {
+          if ((deny = needAdmin())) return deny;
+          const err = validDoc(body); if (err) return bad(err);
+          const doc = { id: `doc-${s.nextDoctorNum++}`, name: body.name.trim(), specialty: body.specialty.trim(), bio: (body.bio || "").trim(), start: body.start, end: body.end, workingDays: [...body.workingDays].sort() };
+          s.doctors.push(doc); save(); return res(201, { doctor: doc });
+        }
+      }
+      if (res_ === "doctors" && id) {
+        if ((deny = needAdmin())) return deny;
+        const i = s.doctors.findIndex((d) => d.id === id);
+        if (i === -1) return bad("Doctor not found.", 404);
+        if (method === "PUT") {
+          const merged = { ...s.doctors[i], ...body, id };
+          const err = validDoc(merged); if (err) return bad(err);
+          s.doctors[i] = merged; save(); return res(200, { doctor: merged });
+        }
+        if (method === "DELETE") {
+          const [removed] = s.doctors.splice(i, 1);
+          const before = s.bookings.length; s.bookings = s.bookings.filter((b) => b.doctorId !== id); save();
+          return res(200, { deleted: removed, cancelledBookings: before - s.bookings.length });
+        }
+      }
+      if (res_ === "bookings" && !id) {
+        if (method === "GET") {
+          let list = s.bookings.filter((b) => (!query.date || b.date === query.date) && (!query.doctorId || b.doctorId === query.doctorId));
+          list = [...list].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+          return res(200, { bookings: admin ? list : list.map(({ doctorId, date, time }) => ({ doctorId, date, time })), detailed: admin });
+        }
+        if (method === "POST") {
+          const doc = s.doctors.find((d) => d.id === body.doctorId);
+          if (!doc) return bad("Doctor not found.", 404, "DOCTOR_NOT_FOUND");
+          if (!body.patientName || body.patientName.trim().length < 2) return bad("Patient name is required.");
+          if (!body.phone || body.phone.replace(/\D/g, "").length < 7) return bad("A valid phone number is required.");
+          if (s.bookings.some((b) => b.doctorId === body.doctorId && b.date === body.date && b.time === body.time)) return bad("This slot has just been booked. Please choose another time.", 409, "SLOT_TAKEN");
+          const b = { id: `IMC-${s.nextBookingNum++}`, doctorId: doc.id, date: body.date, time: body.time, patientName: body.patientName.trim(), phone: body.phone.trim(), notes: (body.notes || "").trim(), createdAt: new Date().toISOString() };
+          s.bookings.push(b); save();
+          return res(201, { booking: { ...b, doctorName: doc.name, specialty: doc.specialty } });
+        }
+      }
+      if (res_ === "bookings" && id && method === "DELETE") {
+        if ((deny = needAdmin())) return deny;
+        const i = s.bookings.findIndex((b) => b.id === id);
+        if (i === -1) return bad("Booking not found.", 404);
+        const [cancelled] = s.bookings.splice(i, 1); save();
+        return res(200, { cancelled });
+      }
+      return bad("Method not allowed", 405);
+    }
+    return { handle };
+  })();
+
+  // ---------------------------------------------------------------------------
+  // API client with graceful fallback
+  // ---------------------------------------------------------------------------
+  const BOOT_KEY = "imc-server-boot";
+  const api = {
+    mode: location.protocol === "file:" ? "local" : "server",
+    pin: sessionStorage.getItem("imc-pin") || "",
+    expectReset: false,
+
+    async call(method, path, body, query = {}) {
+      const qs = new URLSearchParams(Object.entries(query).filter(([, v]) => v)).toString();
+      if (this.mode === "server") {
+        try {
+          const headers = { Accept: "application/json" };
+          if (body) headers["Content-Type"] = "application/json";
+          if (this.pin) headers["X-Admin-Pin"] = this.pin;
+          const r = await fetch(path + (qs ? `?${qs}` : ""), { method, headers, body: body ? JSON.stringify(body) : undefined });
+          const ct = r.headers.get("Content-Type") || "";
+          if (!ct.includes("application/json")) throw new Error("API not available");
+          const data = await r.json();
+          this.checkBoot(r.headers.get("X-Store-Boot"));
+          return { status: r.status, ok: r.ok, data };
+        } catch (e) {
+          this.mode = "local";
+          showBanner("The booking server isn't reachable, so this page is running in <b>browser-only demo mode</b>. Bookings are saved on this device only.", true);
+        }
+      }
+      const r = LocalStore.handle(method, path, query, body || {}, this.pin === "1234");
+      return { status: r.status, ok: r.status < 400, data: JSON.parse(JSON.stringify(r.data)) };
+    },
+
+    // The in-memory store gets a new boot id on every cold start (and on reset).
+    // If it changes underneath us, data went back to the seed: tell the user and resync.
+    checkBoot(boot) {
+      if (!boot) return;
+      const prev = sessionStorage.getItem(BOOT_KEY);
+      sessionStorage.setItem(BOOT_KEY, boot);
+      if (prev && prev !== boot) {
+        if (this.expectReset) { this.expectReset = false; return; }
+        showBanner("The demo server restarted, so data was reset to the original placeholder data. Any bookings made earlier in this visit may no longer appear.", true);
+        queueMicrotask(() => onDataReset());
+      }
+    },
+  };
+
+  // ---------------------------------------------------------------------------
+  // UI utilities
+  // ---------------------------------------------------------------------------
+  function toast(msg, type = "") {
+    const el = document.createElement("div");
+    el.className = `toast ${type}`;
+    el.textContent = msg;
+    $("#toasts").appendChild(el);
+    setTimeout(() => { el.style.transition = "opacity .3s"; el.style.opacity = "0"; setTimeout(() => el.remove(), 300); }, 3600);
+  }
+  function showBanner(html, warn) {
+    const b = $("#banner");
+    $("#bannerText").innerHTML = html;
+    b.classList.toggle("warn", !!warn);
+    b.classList.add("show");
+  }
+  $("#bannerClose").onclick = () => $("#banner").classList.remove("show");
+
+  let lastFocus = null;
+  function openModal(id, focusSel) {
+    lastFocus = document.activeElement;
+    const m = document.getElementById(id);
+    m.classList.add("show");
+    setTimeout(() => (focusSel ? $(focusSel, m) : m.querySelector("button, input, select"))?.focus(), 50);
+  }
+  function closeModal(id) {
+    document.getElementById(id).classList.remove("show");
+    lastFocus?.focus?.();
+  }
+  document.querySelectorAll(".modal-back").forEach((m) => {
+    m.addEventListener("click", (e) => { if (e.target === m || e.target.closest("[data-close]")) closeModal(m.id); });
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { const open = document.querySelector(".modal-back.show"); if (open) closeModal(open.id); }
+  });
+  function ask(title, text, yesLabel = "Confirm") {
+    return new Promise((resolve) => {
+      $("#aTitle").textContent = title; $("#aText").textContent = text; $("#aYes").textContent = yesLabel;
+      const done = (v) => { $("#aYes").onclick = $("#aNo").onclick = null; closeModal("askModal"); resolve(v); };
+      $("#aYes").onclick = () => done(true); $("#aNo").onclick = () => done(false);
+      openModal("askModal", "#aNo");
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // State
+  // ---------------------------------------------------------------------------
+  const state = { doctors: [], doctorId: null, date: null, time: null, booked: new Set(), adminBookings: [], isAdmin: false };
+  const doctor = () => state.doctors.find((d) => d.id === state.doctorId);
+
+  async function loadDoctors() {
+    const r = await api.call("GET", "/api/doctors");
+    state.doctors = r.ok ? r.data.doctors : [];
+    if (state.doctorId && !doctor()) { state.doctorId = null; state.date = null; state.time = null; }
+    renderDoctors();
+    renderSchedule();
+  }
+
+  async function onDataReset() {
+    await loadDoctors();
+    if (state.isAdmin) loadAdmin();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Patient view
+  // ---------------------------------------------------------------------------
+  function renderDoctors() {
+    const grid = $("#docGrid");
+    if (!state.doctors.length) { grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><svg width="36" height="36"><use href="#i-steth"/></svg>No physiotherapists are available right now.</div>`; return; }
+    grid.innerHTML = state.doctors.map((d) => {
+      const [bg, fg] = tint(d.id);
+      const days = d.workingDays.map((n) => DOW[n]).join(", ");
+      return `<button type="button" class="doc-card" data-id="${esc(d.id)}" aria-pressed="${d.id === state.doctorId}">
+        <span class="avatar" style="background:${bg};color:${fg}">${esc(initials(d.name))}</span>
+        <span style="min-width:0">
+          <span class="doc-name">${esc(d.name)}</span><br>
+          <span class="spec">${esc(d.specialty)}</span>
+          ${d.bio ? `<div class="doc-bio">${esc(d.bio)}</div>` : ""}
+          <span class="doc-meta"><svg width="13" height="13"><use href="#i-clock"/></svg>${fmtTime(d.start)} – ${fmtTime(d.end)}</span>
+          <span class="doc-meta"><svg width="13" height="13"><use href="#i-cal"/></svg>${esc(days)}</span>
+        </span>
+      </button>`;
+    }).join("");
+  }
+
+  $("#docGrid").addEventListener("click", (e) => {
+    const card = e.target.closest(".doc-card");
+    if (!card) return;
+    state.doctorId = card.dataset.id;
+    state.time = null;
+    const d = doctor();
+    if (!state.date || !worksOn(d, state.date)) state.date = firstWorkingDate(d);
+    renderDoctors();
+    renderSchedule();
+    loadBooked();
+    if (window.innerWidth < 900) setTimeout(() => $("#panelTime").scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+  });
+
+  const worksOn = (d, iso) => d && d.workingDays.includes(parseISO(iso).getDay());
+  function firstWorkingDate(d) {
+    const t = new Date();
+    for (let i = 0; i < DAYS_AHEAD; i++) {
+      const iso = localISO(t);
+      if (worksOn(d, iso) && slotsFor(d, iso).some((s) => !s.past)) return iso;
+      t.setDate(t.getDate() + 1);
+    }
+    return null;
+  }
+
+  function slotsFor(d, iso) {
+    const out = [];
+    const now = new Date();
+    const isToday = iso === todayISO();
+    const nowMin = now.getHours() * 60 + now.getMinutes();
+    for (let m = toMin(d.start); m + SLOT_MIN <= toMin(d.end); m += SLOT_MIN) out.push({ time: fromMin(m), past: isToday && m <= nowMin });
+    return out;
+  }
+
+  function renderSchedule() {
+    const d = doctor();
+    $("#panelTime").classList.toggle("locked", !d);
+    $("#panelForm").classList.toggle("locked", !(d && state.date && state.time));
+
+    // Day strip
+    const strip = $("#dayStrip");
+    const t = new Date();
+    let html = "";
+    for (let i = 0; i < DAYS_AHEAD; i++) {
+      const iso = localISO(t);
+      const off = d ? !worksOn(d, iso) : true;
+      html += `<button type="button" class="day" data-date="${iso}" aria-pressed="${iso === state.date}" ${off ? "disabled" : ""} aria-label="${fmtDate(iso, true)}${off ? " (not available)" : ""}">
+        <div class="dow">${i === 0 ? "Today" : DOW[t.getDay()]}</div><div class="dnum">${t.getDate()}</div><div class="mon">${MON[t.getMonth()]}</div></button>`;
+      t.setDate(t.getDate() + 1);
+    }
+    strip.innerHTML = html;
+    const picker = $("#datePicker");
+    picker.min = todayISO();
+    picker.value = state.date || "";
+
+    // Slots
+    const grid = $("#slotGrid");
+    if (!d) { grid.innerHTML = `<div class="empty" style="grid-column:1/-1">Choose a physiotherapist first.</div>`; }
+    else if (!state.date) { grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><svg width="32" height="32"><use href="#i-cal"/></svg>Pick a date to see available times.</div>`; }
+    else if (!worksOn(d, state.date)) { grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><svg width="32" height="32"><use href="#i-cal"/></svg>${esc(d.name)} doesn't work on ${DOW[parseISO(state.date).getDay()]}s. Please pick another date.</div>`; }
+    else {
+      const clinicSlots = [];
+      for (let m = toMin(CLINIC_OPEN); m + SLOT_MIN <= toMin(CLINIC_CLOSE); m += SLOT_MIN) clinicSlots.push(fromMin(m));
+      const mine = new Map(slotsFor(d, state.date).map((s) => [s.time, s]));
+      const rows = clinicSlots.filter((tm) => mine.has(tm)).map((tm) => {
+        const s = mine.get(tm);
+        const booked = state.booked.has(tm);
+        const disabled = booked || s.past;
+        const tag = booked ? "Booked" : s.past ? "Passed" : "";
+        return `<button type="button" class="slot ${booked ? "booked" : ""}" data-time="${tm}" aria-pressed="${tm === state.time}" ${disabled ? "disabled" : ""} aria-label="${fmtTime(tm)}${tag ? ` (${tag})` : ""}">
+          ${fmtTime(tm)}${tag ? `<span class="tag">${tag}</span>` : ""}</button>`;
+      });
+      const anyFree = [...mine.values()].some((s) => !s.past && !state.booked.has(s.time));
+      grid.innerHTML = rows.join("") + (anyFree ? "" : `<div class="empty" style="grid-column:1/-1">No free times left on this day — try another date.</div>`);
+    }
+    renderSummary();
+  }
+
+  function renderSummary() {
+    const d = doctor();
+    const set = (id, v) => { const el = $(id); el.textContent = v || "Not selected"; el.classList.toggle("unset", !v); };
+    set("#sDoc", d && `${d.name} · ${d.specialty}`);
+    set("#sDate", state.date && d && fmtDate(state.date, true));
+    set("#sTime", state.time && `${fmtTime(state.time)} – ${fmtTime(fromMin(toMin(state.time) + SLOT_MIN))}`);
+    $("#bookBtn").disabled = !(d && state.date && state.time);
+  }
+
+  let bookedReq = 0;
+  async function loadBooked() {
+    const d = doctor();
+    state.booked = new Set();
+    if (!d || !state.date) return renderSchedule();
+    const myReq = ++bookedReq;
+    const r = await api.call("GET", "/api/bookings", null, { doctorId: d.id, date: state.date });
+    if (myReq !== bookedReq) return; // a newer selection won
+    state.booked = new Set(r.ok ? r.data.bookings.map((b) => b.time) : []);
+    if (state.booked.has(state.time)) state.time = null;
+    renderSchedule();
+  }
+
+  $("#dayStrip").addEventListener("click", (e) => {
+    const b = e.target.closest(".day");
+    if (!b || b.disabled) return;
+    state.date = b.dataset.date; state.time = null;
+    loadBooked();
+  });
+  $("#datePicker").addEventListener("change", (e) => {
+    if (!e.target.value) return;
+    if (e.target.value < todayISO()) { toast("Please choose today or a future date.", "err"); e.target.value = state.date || ""; return; }
+    state.date = e.target.value; state.time = null;
+    loadBooked();
+    const btn = $(`.day[data-date="${state.date}"]`); btn?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+  });
+  $("#slotGrid").addEventListener("click", (e) => {
+    const b = e.target.closest(".slot");
+    if (!b || b.disabled) return;
+    state.time = b.dataset.time;
+    renderSchedule();
+    if (window.innerWidth < 900) setTimeout(() => $("#panelForm").scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+    else setTimeout(() => $("#fName").focus({ preventScroll: true }), 50);
+  });
+
+  function fieldError(input, errEl, msg) {
+    $(errEl).textContent = msg || "";
+    $(input).setAttribute("aria-invalid", msg ? "true" : "false");
+    return !msg;
+  }
+
+  $("#bookForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = $("#fName").value.trim(), phone = $("#fPhone").value.trim(), notes = $("#fNotes").value.trim();
+    const okName = fieldError("#fName", "#eName", name.length < 2 ? "Please enter your full name." : "");
+    const okPhone = fieldError("#fPhone", "#ePhone", phone.replace(/\D/g, "").length < 7 ? "Please enter a valid phone number." : "");
+    $("#eForm").textContent = "";
+    if (!okName) return $("#fName").focus();
+    if (!okPhone) return $("#fPhone").focus();
+
+    const d = doctor();
+    const btn = $("#bookBtn");
+    btn.disabled = true; btn.lastChild.textContent = "Booking…";
+    try {
+      const r = await api.call("POST", "/api/bookings", { doctorId: d.id, date: state.date, time: state.time, patientName: name, phone, notes });
+      if (r.status === 201) {
+        const b = r.data.booking;
+        $("#cName").textContent = b.patientName.split(" ")[0];
+        $("#cId").textContent = b.id;
+        $("#cDoc").textContent = `${b.doctorName || d.name}`;
+        $("#cDate").textContent = fmtDate(b.date, true);
+        $("#cTime").textContent = `${fmtTime(b.time)} – ${fmtTime(fromMin(toMin(b.time) + SLOT_MIN))}`;
+        openModal("confirmModal", "#cDone");
+        $("#bookForm").reset();
+        state.time = null;
+        loadBooked();
+      } else if (r.status === 409) {
+        $("#eForm").textContent = r.data.error;
+        toast("That slot was just taken — please pick another time.", "err");
+        state.time = null;
+        loadBooked();
+      } else if ((r.data.details?.code || r.data.code) === "DOCTOR_NOT_FOUND") {
+        $("#eForm").textContent = "This doctor's details changed (demo data may have been reset). Please choose again.";
+        await loadDoctors();
+      } else {
+        $("#eForm").textContent = r.data.error || "Something went wrong. Please try again.";
+      }
+    } finally {
+      btn.lastChild.textContent = "Confirm booking";
+      renderSummary();
+    }
+  });
+  $("#cDone").onclick = () => closeModal("confirmModal");
+
+  // ---------------------------------------------------------------------------
+  // Admin
+  // ---------------------------------------------------------------------------
+  $("#staffBtn").onclick = () => {
+    if (state.isAdmin) return showView("admin");
+    $("#pinInput").value = ""; $("#pinErr").textContent = "";
+    openModal("pinModal", "#pinInput");
+  };
+  $("#pinForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const pin = $("#pinInput").value.trim();
+    // Verify against the server: an admin-only listing returns full details only with the right PIN.
+    const prev = api.pin; api.pin = pin;
+    const r = await api.call("GET", "/api/bookings");
+    if (r.ok && r.data.detailed) {
+      sessionStorage.setItem("imc-pin", pin);
+      state.isAdmin = true;
+      closeModal("pinModal");
+      showView("admin");
+      toast("Staff panel unlocked", "ok");
+    } else {
+      api.pin = prev;
+      $("#pinErr").textContent = "Incorrect PIN. Try again.";
+      $("#pinInput").select();
+    }
+  });
+  $("#exitAdminBtn").onclick = () => showView("patient");
+  $("#brandLink").onclick = (e) => { e.preventDefault(); showView("patient"); };
+
+  function showView(v) {
+    const admin = v === "admin";
+    $("#patientView").hidden = admin;
+    $("#adminView").hidden = !admin;
+    $("#staffBtnText").textContent = state.isAdmin ? (admin ? "Staff panel" : "Staff panel") : "Staff";
+    $("#staffBtn use").setAttribute("href", state.isAdmin ? "#i-unlock" : "#i-lock");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (admin) loadAdmin(); else { loadDoctors().then(loadBooked); }
+  }
+
+  document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach((x) => x.setAttribute("aria-selected", x === t));
+    $("#tabBookings").hidden = t.dataset.tab !== "bookings";
+    $("#tabDoctors").hidden = t.dataset.tab !== "doctors";
+  }));
+
+  async function loadAdmin() {
+    const [dr, br] = await Promise.all([api.call("GET", "/api/doctors"), api.call("GET", "/api/bookings")]);
+    if (br.status === 401) { state.isAdmin = false; sessionStorage.removeItem("imc-pin"); api.pin = ""; toast("Staff session expired — please enter the PIN again.", "err"); return showView("patient"); }
+    state.doctors = dr.ok ? dr.data.doctors : [];
+    state.adminBookings = br.ok ? br.data.bookings : [];
+    const sel = $("#filterDoc"), cur = sel.value;
+    sel.innerHTML = `<option value="">All doctors</option>` + state.doctors.map((d) => `<option value="${esc(d.id)}">${esc(d.name)}</option>`).join("");
+    sel.value = state.doctors.some((d) => d.id === cur) ? cur : "";
+    renderAdmin();
+  }
+
+  function renderAdmin() {
+    const today = todayISO();
+    const all = state.adminBookings;
+    const upcoming = all.filter((b) => b.date >= today);
+    $("#stats").innerHTML = [
+      [all.filter((b) => b.date === today).length, "Bookings today"],
+      [upcoming.length, "Upcoming bookings"],
+      [state.doctors.length, "Physiotherapists"],
+      [new Set(upcoming.map((b) => b.phone)).size, "Patients booked"],
+    ].map(([n, l]) => `<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
+
+    const fDate = $("#filterDate").value, fDoc = $("#filterDoc").value;
+    const rows = all.filter((b) => (!fDate || b.date === fDate) && (!fDoc || b.doctorId === fDoc));
+    const docName = (id) => state.doctors.find((d) => d.id === id)?.name || "Removed doctor";
+    $("#bookingRows").innerHTML = rows.length ? rows.map((b) => `<tr>
+      <td><span class="booking-id">${esc(b.id)}</span></td>
+      <td style="white-space:nowrap">${esc(fmtDate(b.date))}<div class="small">${fmtTime(b.time)}</div></td>
+      <td>${esc(docName(b.doctorId))}</td>
+      <td>${esc(b.patientName)}<div class="small">${esc(b.phone)}</div></td>
+      <td style="max-width:260px"><span class="small">${esc(b.notes) || "—"}</span></td>
+      <td style="text-align:right"><button class="btn btn-danger btn-sm" type="button" data-cancel="${esc(b.id)}"><svg width="14" height="14"><use href="#i-x"/></svg>Cancel</button></td>
+    </tr>`).join("") : `<tr><td colspan="6"><div class="empty">No bookings match these filters.</div></td></tr>`;
+
+    $("#doctorRows").innerHTML = state.doctors.length ? state.doctors.map((d) => {
+      const [bg, fg] = tint(d.id);
+      const count = upcoming.filter((b) => b.doctorId === d.id).length;
+      return `<tr>
+        <td><div style="display:flex;gap:10px;align-items:center"><span class="avatar" style="width:34px;height:34px;font-size:13px;background:${bg};color:${fg}">${esc(initials(d.name))}</span><div>${esc(d.name)}${d.bio ? `<div class="small">${esc(d.bio)}</div>` : ""}</div></div></td>
+        <td><span class="spec" style="margin:0">${esc(d.specialty)}</span></td>
+        <td style="white-space:nowrap">${fmtTime(d.start)} – ${fmtTime(d.end)}</td>
+        <td><div class="chip-days">${DOW.map((n, i) => `<span class="${d.workingDays.includes(i) ? "on" : ""}">${n[0]}</span>`).join("")}</div></td>
+        <td>${count}</td>
+        <td style="text-align:right;white-space:nowrap">
+          <button class="btn btn-ghost btn-sm icon-btn" type="button" data-edit="${esc(d.id)}" aria-label="Edit ${esc(d.name)}" title="Edit"><svg width="15" height="15"><use href="#i-edit"/></svg></button>
+          <button class="btn btn-danger btn-sm icon-btn" type="button" data-del="${esc(d.id)}" aria-label="Delete ${esc(d.name)}" title="Delete"><svg width="15" height="15"><use href="#i-trash"/></svg></button>
+        </td></tr>`;
+    }).join("") : `<tr><td colspan="6"><div class="empty">No doctors yet. Add one to start taking bookings.</div></td></tr>`;
+  }
+
+  $("#filterDate").addEventListener("change", renderAdmin);
+  $("#filterDoc").addEventListener("change", renderAdmin);
+  $("#todayFilter").onclick = () => { $("#filterDate").value = todayISO(); renderAdmin(); };
+  $("#clearFilters").onclick = () => { $("#filterDate").value = ""; $("#filterDoc").value = ""; renderAdmin(); };
+
+  $("#bookingRows").addEventListener("click", async (e) => {
+    const id = e.target.closest("[data-cancel]")?.dataset.cancel;
+    if (!id) return;
+    const b = state.adminBookings.find((x) => x.id === id);
+    if (!(await ask("Cancel this booking?", `${b.patientName} — ${fmtDate(b.date)} at ${fmtTime(b.time)}. The slot will become available again.`, "Cancel booking"))) return;
+    const r = await api.call("DELETE", `/api/bookings/${encodeURIComponent(id)}`);
+    toast(r.ok ? `Booking ${id} cancelled` : r.data.error, r.ok ? "ok" : "err");
+    loadAdmin();
+  });
+
+  // Doctor editor
+  const timeOpts = (from, to) => { let h = ""; for (let m = toMin(from); m <= toMin(to); m += SLOT_MIN) h += `<option value="${fromMin(m)}">${fmtTime(fromMin(m))}</option>`; return h; };
+  $("#dStart").innerHTML = timeOpts(CLINIC_OPEN, fromMin(toMin(CLINIC_CLOSE) - SLOT_MIN));
+  $("#dEnd").innerHTML = timeOpts(fromMin(toMin(CLINIC_OPEN) + SLOT_MIN), CLINIC_CLOSE);
+  $("#dDays").innerHTML = DOW.map((n, i) => `<label><input type="checkbox" value="${i}"><span>${n}</span></label>`).join("");
+  let editingId = null;
+
+  function openDoctorEditor(d) {
+    editingId = d?.id || null;
+    $("#dTitle").textContent = d ? "Edit doctor" : "Add doctor";
+    $("#dName").value = d?.name || "";
+    $("#dSpec").value = d?.specialty || "";
+    $("#dBio").value = d?.bio || "";
+    $("#dStart").value = d?.start || "10:00";
+    $("#dEnd").value = d?.end || "18:00";
+    const days = d?.workingDays || [0, 1, 2, 3, 4];
+    $("#dDays").querySelectorAll("input").forEach((c) => (c.checked = days.includes(Number(c.value))));
+    $("#dErr").textContent = "";
+    openModal("docModal", "#dName");
+  }
+  $("#addDocBtn").onclick = () => openDoctorEditor(null);
+
+  $("#doctorRows").addEventListener("click", async (e) => {
+    const editId = e.target.closest("[data-edit]")?.dataset.edit;
+    const delId = e.target.closest("[data-del]")?.dataset.del;
+    if (editId) return openDoctorEditor(state.doctors.find((d) => d.id === editId));
+    if (delId) {
+      const d = state.doctors.find((x) => x.id === delId);
+      const n = state.adminBookings.filter((b) => b.doctorId === delId).length;
+      if (!(await ask(`Delete ${d.name}?`, n ? `This also cancels ${n} booking${n > 1 ? "s" : ""} with this doctor.` : "They will no longer appear on the booking page.", "Delete doctor"))) return;
+      const r = await api.call("DELETE", `/api/doctors/${encodeURIComponent(delId)}`);
+      toast(r.ok ? `${d.name} removed` : r.data.error, r.ok ? "ok" : "err");
+      loadAdmin();
+    }
+  });
+
+  $("#docForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const body = {
+      name: $("#dName").value.trim(), specialty: $("#dSpec").value.trim(), bio: $("#dBio").value.trim(),
+      start: $("#dStart").value, end: $("#dEnd").value,
+      workingDays: [...$("#dDays").querySelectorAll("input:checked")].map((c) => Number(c.value)),
+    };
+    if (body.name.length < 2) return ($("#dErr").textContent = "Please enter the doctor's name.");
+    if (!body.specialty) return ($("#dErr").textContent = "Please enter a specialty.");
+    if (toMin(body.end) <= toMin(body.start)) return ($("#dErr").textContent = "End time must be after start time.");
+    if (!body.workingDays.length) return ($("#dErr").textContent = "Pick at least one working day.");
+    $("#dSave").disabled = true;
+    const r = editingId ? await api.call("PUT", `/api/doctors/${encodeURIComponent(editingId)}`, body) : await api.call("POST", "/api/doctors", body);
+    $("#dSave").disabled = false;
+    if (!r.ok) return ($("#dErr").textContent = r.data.error || "Could not save.");
+    closeModal("docModal");
+    toast(editingId ? "Doctor updated" : "Doctor added", "ok");
+    loadAdmin();
+  });
+
+  $("#resetBtn").onclick = async () => {
+    if (!(await ask("Reset demo data?", "All doctors and bookings go back to the original placeholder data. Changes made in this demo will be lost.", "Reset data"))) return;
+    api.expectReset = true;
+    const r = await api.call("POST", "/api/reset");
+    if (!r.ok) { api.expectReset = false; return toast(r.data.error || "Reset failed", "err"); }
+    state.doctorId = null; state.date = null; state.time = null;
+    toast("Demo data reset", "ok");
+    loadAdmin();
+  };
+
+  // ---------------------------------------------------------------------------
+  // Boot
+  // ---------------------------------------------------------------------------
+  $("#year").textContent = new Date().getFullYear();
+  if (api.mode === "local") showBanner("Opened as a local file, so this page is running in <b>browser-only demo mode</b>. Deploy to Cloudflare Pages (or run <code>wrangler pages dev</code>) to use the API.", true);
+  if (api.pin) state.isAdmin = true;
+  showView("patient");
+})();
+</script>
+</body>
+</html>
